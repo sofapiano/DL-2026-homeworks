@@ -1,0 +1,58 @@
+{
+  "train_loss": [
+    2.481145,
+    1.869304,
+    1.520224,
+    1.266021,
+    1.050186,
+    0.931806,
+    0.834838,
+    0.738549,
+    0.730219,
+    0.688167
+  ],
+  "val_loss": [
+    2.078986,
+    1.756958,
+    1.517787,
+    1.306083,
+    1.16006,
+    1.028758,
+    0.977513,
+    0.906831,
+    0.860413,
+    0.799972
+  ],
+  "val_acc": [
+    0.293206,
+    0.423574,
+    0.523525,
+    0.619255,
+    0.658633,
+    0.688399,
+    0.726807,
+    0.733753,
+    0.776581,
+    0.807872
+  ],
+  "test_acc": 0.792871553463349,
+  "test_loss": 0.3473,
+  "num_trainable_params": 5634,
+  "total_params": 29199402,
+  "training_time_sec": 198.7,
+  "config": {
+    "model": "pretrained",
+    "run_name": "frozen",
+    "pretrained_name": "cointegrated/rubert-tiny2",
+    "tokenizer": "cointegrated/rubert-tiny2",
+    "pooling": "mean",
+    "freeze_backbone": true,
+    "epochs": 10,
+    "batch_size": 64,
+    "lr": 0.001,
+    "max_len": 64,
+    "seed": 42,
+    "fast": false,
+    "dataset": "mteb/amazon_massive_scenario/ru"
+  }
+}

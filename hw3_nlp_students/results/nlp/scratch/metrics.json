@@ -1,0 +1,58 @@
+{
+  "train_loss": [
+    2.94636,
+    2.253047,
+    1.862912,
+    1.578849,
+    1.332906,
+    1.202556,
+    1.09374,
+    0.980188,
+    0.979545,
+    0.931049
+  ],
+  "val_loss": [
+    2.672981,
+    2.284167,
+    1.996246,
+    1.737959,
+    1.561182,
+    1.399142,
+    1.342132,
+    1.255458,
+    1.199627,
+    1.121912
+  ],
+  "val_acc": [
+    0.133206,
+    0.289195,
+    0.407917,
+    0.517399,
+    0.566853,
+    0.604,
+    0.647815,
+    0.658724,
+    0.704454,
+    0.732303
+  ],
+  "test_acc": 0.7273032952252858,
+  "test_loss": 0.4206,
+  "num_trainable_params": 10850450,
+  "total_params": 10850450,
+  "training_time_sec": 312.4,
+  "config": {
+    "model": "scratch",
+    "run_name": "scratch",
+    "pretrained_name": "scratch",
+    "tokenizer": "cointegrated/rubert-tiny2",
+    "pooling": "mean",
+    "freeze_backbone": false,
+    "epochs": 10,
+    "batch_size": 64,
+    "lr": 0.001,
+    "max_len": 64,
+    "seed": 42,
+    "fast": false,
+    "dataset": "mteb/amazon_massive_scenario/ru"
+  }
+}
