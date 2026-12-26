@@ -1,0 +1,60 @@
+{"tokens": ["Apple", "Inc.", "reported", "strong", "sales", "in", "Europe", "."], "spans": [[0, 2, "ORG"], [6, 7, "LOC"]], "ner_tags_str": ["B-ORG", "I-ORG", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Barack", "Obama", "visited", "Berlin", "last", "week", "."], "spans": [[0, 2, "PER"], [3, 4, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-LOC", "O", "O", "O"]}
+{"tokens": ["The", "United", "Nations", "held", "a", "summit", "on", "climate", "."], "spans": [[1, 3, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "O", "O", "O", "O", "O", "O"]}
+{"tokens": ["Microsoft", "and", "Google", "compete", "in", "cloud", "services", "."], "spans": [[0, 1, "ORG"], [2, 3, "ORG"]], "ner_tags_str": ["B-ORG", "O", "B-ORG", "O", "O", "O", "O", "O"]}
+{"tokens": ["Taylor", "Swift", "performed", "in", "London", "and", "Paris", "."], "spans": [[0, 2, "PER"], [4, 5, "LOC"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "B-LOC", "O", "B-LOC", "O"]}
+{"tokens": ["The", "World", "Health", "Organization", "issued", "new", "guidelines", "."], "spans": [[1, 4, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "I-ORG", "O", "O", "O", "O"]}
+{"tokens": ["Elon", "Musk", "founded", "SpaceX", "in", "2002", "."], "spans": [[0, 2, "PER"], [3, 4, "ORG"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-ORG", "O", "O", "O"]}
+{"tokens": ["NATO", "members", "met", "in", "Brussels", "yesterday", "."], "spans": [[0, 1, "ORG"], [4, 5, "LOC"]], "ner_tags_str": ["B-ORG", "O", "O", "O", "B-LOC", "O", "O"]}
+{"tokens": ["The", "Olympic", "Games", "will", "be", "held", "in", "Paris", "."], "spans": [[1, 3, "MISC"], [7, 8, "LOC"]], "ner_tags_str": ["O", "B-MISC", "I-MISC", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Angela", "Merkel", "served", "as", "Chancellor", "of", "Germany", "."], "spans": [[0, 2, "PER"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Amazon", "Inc.", "reported", "strong", "sales", "in", "Rome", "."], "spans": [[0, 2, "ORG"], [6, 7, "LOC"]], "ner_tags_str": ["B-ORG", "I-ORG", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Barack", "Obama", "visited", "Vienna", "last", "week", "."], "spans": [[0, 2, "PER"], [3, 4, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-LOC", "O", "O", "O"]}
+{"tokens": ["The", "United", "Nations", "held", "a", "summit", "on", "climate", "."], "spans": [[1, 3, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "O", "O", "O", "O", "O", "O"]}
+{"tokens": ["Sony", "and", "Google", "compete", "in", "cloud", "services", "."], "spans": [[0, 1, "ORG"], [2, 3, "ORG"]], "ner_tags_str": ["B-ORG", "O", "B-ORG", "O", "O", "O", "O", "O"]}
+{"tokens": ["Taylor", "Swift", "performed", "in", "Lisbon", "and", "Lisbon", "."], "spans": [[0, 2, "PER"], [4, 5, "LOC"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "B-LOC", "O", "B-LOC", "O"]}
+{"tokens": ["The", "World", "Health", "Organization", "issued", "new", "guidelines", "."], "spans": [[1, 4, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "I-ORG", "O", "O", "O", "O"]}
+{"tokens": ["Elon", "Musk", "founded", "SpaceX", "in", "2002", "."], "spans": [[0, 2, "PER"], [3, 4, "ORG"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-ORG", "O", "O", "O"]}
+{"tokens": ["Intel", "members", "met", "in", "Madrid", "yesterday", "."], "spans": [[0, 1, "ORG"], [4, 5, "LOC"]], "ner_tags_str": ["B-ORG", "O", "O", "O", "B-LOC", "O", "O"]}
+{"tokens": ["The", "Olympic", "Games", "will", "be", "held", "in", "Rome", "."], "spans": [[1, 3, "MISC"], [7, 8, "LOC"]], "ner_tags_str": ["O", "B-MISC", "I-MISC", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Angela", "Merkel", "served", "as", "Chancellor", "of", "Vienna", "."], "spans": [[0, 2, "PER"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Samsung", "Inc.", "reported", "strong", "sales", "in", "Oslo", "."], "spans": [[0, 2, "ORG"], [6, 7, "LOC"]], "ner_tags_str": ["B-ORG", "I-ORG", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Barack", "Obama", "visited", "Dublin", "last", "week", "."], "spans": [[0, 2, "PER"], [3, 4, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-LOC", "O", "O", "O"]}
+{"tokens": ["The", "United", "Nations", "held", "a", "summit", "on", "climate", "."], "spans": [[1, 3, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "O", "O", "O", "O", "O", "O"]}
+{"tokens": ["Adobe", "and", "Google", "compete", "in", "cloud", "services", "."], "spans": [[0, 1, "ORG"], [2, 3, "ORG"]], "ner_tags_str": ["B-ORG", "O", "B-ORG", "O", "O", "O", "O", "O"]}
+{"tokens": ["Taylor", "Swift", "performed", "in", "Tokyo", "and", "Tokyo", "."], "spans": [[0, 2, "PER"], [4, 5, "LOC"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "B-LOC", "O", "B-LOC", "O"]}
+{"tokens": ["The", "World", "Health", "Organization", "issued", "new", "guidelines", "."], "spans": [[1, 4, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "I-ORG", "O", "O", "O", "O"]}
+{"tokens": ["Elon", "Musk", "founded", "SpaceX", "in", "2002", "."], "spans": [[0, 2, "PER"], [3, 4, "ORG"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-ORG", "O", "O", "O"]}
+{"tokens": ["Tesla", "members", "met", "in", "Vienna", "yesterday", "."], "spans": [[0, 1, "ORG"], [4, 5, "LOC"]], "ner_tags_str": ["B-ORG", "O", "O", "O", "B-LOC", "O", "O"]}
+{"tokens": ["The", "Olympic", "Games", "will", "be", "held", "in", "Oslo", "."], "spans": [[1, 3, "MISC"], [7, 8, "LOC"]], "ner_tags_str": ["O", "B-MISC", "I-MISC", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Angela", "Merkel", "served", "as", "Chancellor", "of", "Dublin", "."], "spans": [[0, 2, "PER"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Oracle", "Inc.", "reported", "strong", "sales", "in", "Lisbon", "."], "spans": [[0, 2, "ORG"], [6, 7, "LOC"]], "ner_tags_str": ["B-ORG", "I-ORG", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Barack", "Obama", "visited", "Athens", "last", "week", "."], "spans": [[0, 2, "PER"], [3, 4, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-LOC", "O", "O", "O"]}
+{"tokens": ["The", "United", "Nations", "held", "a", "summit", "on", "climate", "."], "spans": [[1, 3, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "O", "O", "O", "O", "O", "O"]}
+{"tokens": ["Intel", "and", "Google", "compete", "in", "cloud", "services", "."], "spans": [[0, 1, "ORG"], [2, 3, "ORG"]], "ner_tags_str": ["B-ORG", "O", "B-ORG", "O", "O", "O", "O", "O"]}
+{"tokens": ["Taylor", "Swift", "performed", "in", "Rome", "and", "Rome", "."], "spans": [[0, 2, "PER"], [4, 5, "LOC"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "B-LOC", "O", "B-LOC", "O"]}
+{"tokens": ["The", "World", "Health", "Organization", "issued", "new", "guidelines", "."], "spans": [[1, 4, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "I-ORG", "O", "O", "O", "O"]}
+{"tokens": ["Elon", "Musk", "founded", "SpaceX", "in", "2002", "."], "spans": [[0, 2, "PER"], [3, 4, "ORG"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-ORG", "O", "O", "O"]}
+{"tokens": ["Sony", "members", "met", "in", "Dublin", "yesterday", "."], "spans": [[0, 1, "ORG"], [4, 5, "LOC"]], "ner_tags_str": ["B-ORG", "O", "O", "O", "B-LOC", "O", "O"]}
+{"tokens": ["The", "Olympic", "Games", "will", "be", "held", "in", "Lisbon", "."], "spans": [[1, 3, "MISC"], [7, 8, "LOC"]], "ner_tags_str": ["O", "B-MISC", "I-MISC", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Angela", "Merkel", "served", "as", "Chancellor", "of", "Athens", "."], "spans": [[0, 2, "PER"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["IBM", "Inc.", "reported", "strong", "sales", "in", "Tokyo", "."], "spans": [[0, 2, "ORG"], [6, 7, "LOC"]], "ner_tags_str": ["B-ORG", "I-ORG", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Barack", "Obama", "visited", "Madrid", "last", "week", "."], "spans": [[0, 2, "PER"], [3, 4, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-LOC", "O", "O", "O"]}
+{"tokens": ["The", "United", "Nations", "held", "a", "summit", "on", "climate", "."], "spans": [[1, 3, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "O", "O", "O", "O", "O", "O"]}
+{"tokens": ["Tesla", "and", "Google", "compete", "in", "cloud", "services", "."], "spans": [[0, 1, "ORG"], [2, 3, "ORG"]], "ner_tags_str": ["B-ORG", "O", "B-ORG", "O", "O", "O", "O", "O"]}
+{"tokens": ["Taylor", "Swift", "performed", "in", "Oslo", "and", "Oslo", "."], "spans": [[0, 2, "PER"], [4, 5, "LOC"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "B-LOC", "O", "B-LOC", "O"]}
+{"tokens": ["The", "World", "Health", "Organization", "issued", "new", "guidelines", "."], "spans": [[1, 4, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "I-ORG", "O", "O", "O", "O"]}
+{"tokens": ["Elon", "Musk", "founded", "SpaceX", "in", "2002", "."], "spans": [[0, 2, "PER"], [3, 4, "ORG"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-ORG", "O", "O", "O"]}
+{"tokens": ["Adobe", "members", "met", "in", "Athens", "yesterday", "."], "spans": [[0, 1, "ORG"], [4, 5, "LOC"]], "ner_tags_str": ["B-ORG", "O", "O", "O", "B-LOC", "O", "O"]}
+{"tokens": ["The", "Olympic", "Games", "will", "be", "held", "in", "Tokyo", "."], "spans": [[1, 3, "MISC"], [7, 8, "LOC"]], "ner_tags_str": ["O", "B-MISC", "I-MISC", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Angela", "Merkel", "served", "as", "Chancellor", "of", "Madrid", "."], "spans": [[0, 2, "PER"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Amazon", "Inc.", "reported", "strong", "sales", "in", "Rome", "."], "spans": [[0, 2, "ORG"], [6, 7, "LOC"]], "ner_tags_str": ["B-ORG", "I-ORG", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Barack", "Obama", "visited", "Vienna", "last", "week", "."], "spans": [[0, 2, "PER"], [3, 4, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-LOC", "O", "O", "O"]}
+{"tokens": ["The", "United", "Nations", "held", "a", "summit", "on", "climate", "."], "spans": [[1, 3, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "O", "O", "O", "O", "O", "O"]}
+{"tokens": ["Sony", "and", "Google", "compete", "in", "cloud", "services", "."], "spans": [[0, 1, "ORG"], [2, 3, "ORG"]], "ner_tags_str": ["B-ORG", "O", "B-ORG", "O", "O", "O", "O", "O"]}
+{"tokens": ["Taylor", "Swift", "performed", "in", "Lisbon", "and", "Lisbon", "."], "spans": [[0, 2, "PER"], [4, 5, "LOC"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "B-LOC", "O", "B-LOC", "O"]}
+{"tokens": ["The", "World", "Health", "Organization", "issued", "new", "guidelines", "."], "spans": [[1, 4, "ORG"]], "ner_tags_str": ["O", "B-ORG", "I-ORG", "I-ORG", "O", "O", "O", "O"]}
+{"tokens": ["Elon", "Musk", "founded", "SpaceX", "in", "2002", "."], "spans": [[0, 2, "PER"], [3, 4, "ORG"]], "ner_tags_str": ["B-PER", "I-PER", "O", "B-ORG", "O", "O", "O"]}
+{"tokens": ["Intel", "members", "met", "in", "Madrid", "yesterday", "."], "spans": [[0, 1, "ORG"], [4, 5, "LOC"]], "ner_tags_str": ["B-ORG", "O", "O", "O", "B-LOC", "O", "O"]}
+{"tokens": ["The", "Olympic", "Games", "will", "be", "held", "in", "Rome", "."], "spans": [[1, 3, "MISC"], [7, 8, "LOC"]], "ner_tags_str": ["O", "B-MISC", "I-MISC", "O", "O", "O", "O", "B-LOC", "O"]}
+{"tokens": ["Angela", "Merkel", "served", "as", "Chancellor", "of", "Vienna", "."], "spans": [[0, 2, "PER"], [6, 7, "LOC"]], "ner_tags_str": ["B-PER", "I-PER", "O", "O", "O", "O", "B-LOC", "O"]}

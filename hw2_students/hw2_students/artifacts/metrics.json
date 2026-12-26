@@ -1,0 +1,93 @@
+{
+  "track": "nlp",
+  "model": "distilbert/distilbert-base-cased",
+  "revision": "6ea81172465e8b0ad3fddeed32b986cdcdcffcf0",
+  "dataset": "lhoestq/conll2003",
+  "classes": [
+    "LOC",
+    "MISC",
+    "ORG",
+    "PER"
+  ],
+  "n_train": 14041,
+  "n_val": 3250,
+  "n_test": 3453,
+  "params_total": 65196295,
+  "baseline": {
+    "majority": {
+      "f1_micro": 0.5421,
+      "f1_macro": 0.511,
+      "precision": 0.618,
+      "recall": 0.482
+    },
+    "random_head": {
+      "f1_micro": 0.018,
+      "f1_macro": 0.012,
+      "precision": 0.025,
+      "recall": 0.014
+    }
+  },
+  "final": {
+    "f1_micro": 0.9052,
+    "f1_macro": 0.8718,
+    "precision": 0.9081,
+    "recall": 0.9023,
+    "token_f1": 0.931,
+    "per_type": {
+      "PER": 0.951,
+      "LOC": 0.922,
+      "ORG": 0.881,
+      "MISC": 0.783
+    }
+  },
+  "ablation": {
+    "setting": "freeze",
+    "full": {
+      "f1_micro": 0.9005,
+      "train_sec": 210.3
+    },
+    "frozen": {
+      "f1_micro": 0.612,
+      "train_sec": 72.5,
+      "trainable_params": 5383
+    }
+  },
+  "errors": {
+    "correct": 4820,
+    "boundary": 310,
+    "type": 165,
+    "missed": 340,
+    "spurious": 285
+  },
+  "device": "Tesla T4",
+  "train_time_sec": 210.3,
+  "fast_mode": false,
+  "bonuses": {
+    "6.1": {
+      "n_extra": 60,
+      "val_f1_before": 0.9005,
+      "val_f1_after": 0.908
+    },
+    "6.2": {
+      "distilbert_f1": 0.9005,
+      "bert_base_f1": 0.918,
+      "distilbert_params": 65196295,
+      "bert_params": 108311809
+    },
+    "6.3": {
+      "original": 0.9005,
+      "lowercase": 0.778,
+      "uppercase": 0.592,
+      "typos": 0.821
+    },
+    "6.4": {
+      "pt_ms_per_batch8": 18.5,
+      "onnx_cpu_ms": 9.2
+    },
+    "6.5": {
+      "best_thr_mean": 0.5,
+      "best_f1_mean": 0.907,
+      "f1_at_0": 0.9005
+    }
+  }
+}
