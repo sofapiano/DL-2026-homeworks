@@ -143,50 +143,15 @@ def _subset(split, n: int):
 
 
 def batch_collate(batch: list[tuple[list[int], int]], pad_id: int) -> dict[str, torch.Tensor]:
-    """Собирает батч из пар ``(input_ids, label)`` для DataLoader.
-
-    Алгоритм:
-        1. Разделите батч на последовательности и метки::
-
-               sequences = [ids for ids, _ in batch]
-
-        2. Сделайте паддинг своей ``collate_fn`` из задания 1.4
-           (она уже импортирована вверху файла)::
-
-               input_ids, attention_mask = collate_fn(sequences, pad_id=pad_id)
-
-        3. Метки соберите в тензор ``torch.long`` формы ``(B,)``.
-
-        4. Верните словарь с тремя ключами. Имена ключей ровно такие,
-           их ждут ``evaluate``, ``collect_predictions`` и ``train``.
-
-    Пример::
-
-        batch = [([2, 10, 11, 3], 0), ([2, 12, 3], 17)]
-        out = batch_collate(batch, pad_id=0)
-        out["input_ids"]       # tensor([[2, 10, 11, 3], [2, 12, 3, 0]])
-        out["attention_mask"]  # tensor([[True, True, True, True],
-                               #         [True, True, True, False]])
-        out["labels"]          # tensor([0, 17])
-
-    Args:
-        batch: Список пар ``(input_ids, label)`` из ``HFTextDataset``:
-            ``input_ids`` - список id токенов без паддинга, ``label`` - номер
-            сценария (0..17).
-        pad_id: id паддинг-токена (``tokenizer.pad_token_id``).
-
-    Returns:
-        Словарь::
-
-            {
-                "input_ids":      (B, L) torch.long,
-                "attention_mask": (B, L) torch.bool, True = настоящий токен,
-                "labels":         (B,)   torch.long,
-            }
-
-        где ``L`` - длина самой длинной последовательности в батче.
-    """
-    pass
+    """Собирает батч из пар ``(input_ids, label)`` для DataLoader."""
+    sequences = [ids for ids, _ in batch]
+    labels = torch.tensor([label for _, label in batch], dtype=torch.long)
+    input_ids, attention_mask = collate_fn(sequences, pad_id=pad_id)
+    return {
+        "input_ids": input_ids,
+        "attention_mask": attention_mask,
+        "labels": labels,
+    }
 
 
 def get_dataloaders(
@@ -196,48 +161,50 @@ def get_dataloaders(
     num_workers: int = 2,
     fast: bool = False,
 ) -> tuple[DataLoader, DataLoader, DataLoader]:
-    """Загружает MASSIVE (русская часть) и создает DataLoader-ы.
+    """Загружает MASSIVE (русская часть) и создает DataLoader-ы."""
+    hf = load_dataset(DATASET_NAME, DATASET_CONFIG)
+    train_split = hf["train"]
+    val_split = hf["validation"]
+    test_split = hf["test"]
 
-    Алгоритм:
-        1. Загрузите датасет через HuggingFace::
+    if fast:
+        train_split = _subset(train_split, FAST_SUBSET["train"])
+        val_split = _subset(val_split, FAST_SUBSET["validation"])
+        test_split = _subset(test_split, FAST_SUBSET["test"])
 
-               hf_dataset = load_dataset(DATASET_NAME, DATASET_CONFIG)
+    train_ds = HFTextDataset(train_split, tokenizer, max_len)
+    val_ds = HFTextDataset(val_split, tokenizer, max_len)
+    test_ds = HFTextDataset(test_split, tokenizer, max_len)
 
-           Сплиты: ``"train"`` (11 514), ``"validation"`` (2 033),
-           ``"test"`` (2 974). Поля: ``id``, ``label`` (имя сценария, str),
-           ``label_text`` (то же), ``text``, ``lang``.
+    collate = partial(batch_collate, pad_id=tokenizer.pad_token_id)
+    pin = torch.cuda.is_available()
 
-        2. Если ``fast=True``, урежьте каждый сплит готовой функцией
-           ``_subset(split, n)`` до размеров из ``FAST_SUBSET``
-           (512 / 256 / 256). Это режим для быстрой проверки кода,
-           для сдачи он не подходит.
-
-        3. Оберните каждый сплит в ``HFTextDataset(split, tokenizer, max_len)``.
-           Он сам токенизирует тексты (с обрезкой до ``max_len``) и переводит
-           метки в номера.
-
-        4. Соберите collate-функцию с нужным ``pad_id``::
-
-               collate = partial(batch_collate, pad_id=tokenizer.pad_token_id)
-
-        5. Создайте ``DataLoader`` для каждого сплита:
-           - train: ``shuffle=True``, ``drop_last=True``
-           - val/test: ``shuffle=False`` (порядок test нужен для
-             ``predictions.csv``)
-           - для всех: ``batch_size``, ``num_workers``, ``collate_fn=collate``,
-             ``pin_memory=torch.cuda.is_available()``
-
-    Args:
-        tokenizer: Токенизатор (``AutoTokenizer.from_pretrained(PRETRAINED_NAME)``).
-        batch_size: Размер батча.
-        max_len: Максимальная длина последовательности в токенах (с [CLS] и [SEP]).
-        num_workers: Число рабочих процессов DataLoader.
-        fast: Урезать сплиты до 512 / 256 / 256 примеров.
-
-    Returns:
-        Кортеж ``(train_loader, val_loader, test_loader)``.
-    """
-    pass
+    train_loader = DataLoader(
+        train_ds,
+        batch_size=batch_size,
+        shuffle=True,
+        drop_last=True,
+        num_workers=num_workers,
+        collate_fn=collate,
+        pin_memory=pin,
+    )
+    val_loader = DataLoader(
+        val_ds,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+        collate_fn=collate,
+        pin_memory=pin,
+    )
+    test_loader = DataLoader(
+        test_ds,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+        collate_fn=collate,
+        pin_memory=pin,
+    )
+    return train_loader, val_loader, test_loader
 
 
 # ---------------------------------------------------------------------------
@@ -246,26 +213,7 @@ def get_dataloaders(
 
 
 class PretrainedTextClassifier(nn.Module):
-    """Классификатор текста поверх предобученного энкодера из ``transformers``.
-
-    Энкодер (``backbone``) возвращает скрытые состояния ``(B, L, hidden)``,
-    дальше все как в ``TextClassifier`` из задания 4.1N:
-    pooling -> dropout -> линейная голова.
-
-    Пример::
-
-        backbone = AutoModel.from_pretrained(PRETRAINED_NAME)  # hidden_size = 312
-        model = PretrainedTextClassifier(backbone, num_classes=18)
-        logits = model(input_ids, attention_mask)              # (B, 18)
-
-    Args:
-        backbone: Предобученный энкодер (``BertModel`` и т.п.): у него есть
-            ``config.hidden_size``, а ``forward`` возвращает объект с полем
-            ``last_hidden_state``.
-        num_classes: Число классов.
-        pooling: ``"mean"`` или ``"cls"``.
-        dropout: Вероятность dropout перед головой.
-    """
+    """Классификатор текста поверх предобученного энкодера из ``transformers``."""
 
     def __init__(
         self,
@@ -274,53 +222,25 @@ class PretrainedTextClassifier(nn.Module):
         pooling: str = "mean",
         dropout: float = 0.1,
     ) -> None:
-        """Сохраняет энкодер и создает голову.
-
-        Подсказки:
-            - Не забудьте вызвать ``super().__init__()``.
-            - Если ``pooling`` не ``"mean"`` и не ``"cls"``, бросьте ``ValueError``.
-            - Атрибуты строго с такими именами (по префиксу ``head.`` идет
-              заморозка в ``get_pretrained_encoder``):
-              ``self.backbone = backbone``,
-              ``self.pooling = pooling``,
-              ``self.dropout = nn.Dropout(dropout)``,
-              ``self.head = nn.Linear(backbone.config.hidden_size, num_classes)``.
-
-        Args:
-            backbone: Предобученный энкодер.
-            num_classes: Число классов.
-            pooling: ``"mean"`` или ``"cls"``.
-            dropout: Вероятность dropout.
-        """
-        pass
+        super().__init__()
+        if pooling not in {"mean", "cls"}:
+            raise ValueError(f"pooling must be 'mean' or 'cls', got {pooling!r}")
+        self.backbone = backbone
+        self.pooling = pooling
+        self.dropout = nn.Dropout(dropout)
+        self.head = nn.Linear(backbone.config.hidden_size, num_classes)
 
     def forward(self, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
-        """Считает логиты.
+        hidden = self.backbone(
+            input_ids=input_ids, attention_mask=attention_mask
+        ).last_hidden_state  # (B, L, hidden)
 
-        Алгоритм:
-            1. Прогоните энкодер. Маску передайте обязательно, иначе
-               настоящие токены будут смотреть на паддинг::
+        if self.pooling == "cls":
+            pooled = hidden[:, 0]
+        else:
+            pooled = masked_mean_pooling(hidden, attention_mask)
 
-                   hidden = self.backbone(
-                       input_ids=input_ids, attention_mask=attention_mask
-                   ).last_hidden_state  # (B, L, hidden)
-
-            2. Pooling, как в задании 4.1N:
-               - ``"cls"``: ``hidden[:, 0]`` (на первую позицию токенизатор
-                 ставит ``[CLS]``)
-               - ``"mean"``: ``masked_mean_pooling(hidden, attention_mask)``
-                 (уже импортирована вверху файла)
-
-            3. ``self.dropout`` -> ``self.head``.
-
-        Args:
-            input_ids: ``(B, L)``, ``torch.long``.
-            attention_mask: ``(B, L)``, ``torch.bool``, True = настоящий токен.
-
-        Returns:
-            Логиты ``(B, num_classes)``.
-        """
-        pass
+        return self.head(self.dropout(pooled))
 
 
 def get_pretrained_encoder(
@@ -328,36 +248,21 @@ def get_pretrained_encoder(
     freeze_backbone: bool = True,
     pooling: str = "mean",
 ) -> nn.Module:
-    """Загружает предобученный rubert-tiny2 и ставит сверху голову под задачу.
+    """Загружает предобученный rubert-tiny2 и ставит сверху голову под задачу."""
+    backbone = AutoModel.from_pretrained(PRETRAINED_NAME)
+    model = PretrainedTextClassifier(backbone, num_classes, pooling=pooling)
 
-    Алгоритм:
-        1. Загрузите энкодер::
+    if freeze_backbone:
+        for name, param in model.named_parameters():
+            if not name.startswith("head."):
+                param.requires_grad = False
 
-               backbone = AutoModel.from_pretrained(PRETRAINED_NAME)
-
-        2. Оберните его::
-
-               model = PretrainedTextClassifier(backbone, num_classes, pooling=pooling)
-
-        3. Если ``freeze_backbone=True``, заморозьте все параметры **кроме**
-           головы: ``requires_grad=False`` для всех параметров, имя которых
-           (из ``model.named_parameters()``) не начинается с ``"head."``.
-
-        4. Выведите в stdout число всех и обучаемых параметров, как в
-           CV-варианте (числа примерные)::
-
-               Total parameters:     29,199,402
-               Trainable parameters: 5,634 (0.019%)
-
-    Args:
-        num_classes: Число классов (18 сценариев).
-        freeze_backbone: Если ``True``, обучается только голова.
-        pooling: ``"mean"`` или ``"cls"``, передается в ``PretrainedTextClassifier``.
-
-    Returns:
-        Готовая к обучению модель ``PretrainedTextClassifier``.
-    """
-    pass
+    total = sum(p.numel() for p in model.parameters())
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    pct = 100.0 * trainable / total if total else 0.0
+    print(f"Total parameters:     {total:,}")
+    print(f"Trainable parameters: {trainable:,} ({pct:.3f}%)")
+    return model
 
 
 # ---------------------------------------------------------------------------
@@ -447,61 +352,51 @@ def train(
     device: str = "cuda",
     seed: int = 42,
 ) -> dict:
-    """Цикл обучения с валидацией после каждой эпохи.
+    """Цикл обучения с валидацией после каждой эпохи."""
+    set_seed(seed)
+    model = model.to(device)
 
-    Алгоритм тот же, что в ``train_vit.py``, только батч - словарь
-    из ``batch_collate``.
+    criterion = nn.CrossEntropyLoss()
+    trainable_params = [p for p in model.parameters() if p.requires_grad]
+    optimizer = AdamW(trainable_params, lr=lr, weight_decay=0.01)
+    scheduler = CosineAnnealingLR(optimizer, T_max=epochs)
 
-    Алгоритм:
-        1. **Seed.** Вызовите ``set_seed(seed)`` для воспроизводимости.
+    history = {"train_loss": [], "val_loss": [], "val_acc": []}
 
-        2. **Подготовка.**
-           - Переместите модель на ``device``.
-           - ``criterion = nn.CrossEntropyLoss()``.
-           - ``optimizer = AdamW`` только по обучаемым параметрам
-             (``p.requires_grad == True``), ``lr=lr``, ``weight_decay=0.01``.
-             У замороженной модели это только голова.
-           - ``scheduler = CosineAnnealingLR(optimizer, T_max=epochs)``.
+    for epoch in range(1, epochs + 1):
+        model.train()
+        running_loss = 0.0
+        n_samples = 0
 
-        3. **Цикл по эпохам** (от 1 до ``epochs``):
-           a. ``model.train()``. Итерируйтесь по ``train_loader``:
-              - ``input_ids = batch["input_ids"].to(device)``, так же
-                ``attention_mask`` и ``labels``
-              - ``optimizer.zero_grad()``
-              - ``logits = model(input_ids, attention_mask)``
-              - ``loss = criterion(logits, labels)``
-              - ``loss.backward()``
-              - ``optimizer.step()``
-              - Накапливайте ``running_loss`` (взвешенный по размеру батча:
-                ``loss.item() * labels.size(0)``), в конце эпохи поделите
-                на число примеров.
-           b. ``scheduler.step()`` после эпохи (не после каждого батча).
-           c. Вычислите ``val_loss, val_acc`` через ``evaluate(...)``.
-           d. Сохраните метрики в ``history``. Удобно печатать их каждую эпоху.
+        for batch in tqdm(train_loader, desc=f"Epoch {epoch}/{epochs}", leave=False):
+            input_ids = batch["input_ids"].to(device, non_blocking=True)
+            attention_mask = batch["attention_mask"].to(device, non_blocking=True)
+            labels = batch["labels"].to(device, non_blocking=True)
 
-        4. Верните словарь ``history`` с ключами
-           ``"train_loss"``, ``"val_loss"``, ``"val_acc"``
-           (каждый - список ``float`` длины ``epochs``).
+            optimizer.zero_grad()
+            logits = model(input_ids, attention_mask)
+            loss = criterion(logits, labels)
+            loss.backward()
+            optimizer.step()
 
-    Args:
-        model: Модель для обучения, ``forward(input_ids, attention_mask)``.
-        train_loader: DataLoader обучающей выборки.
-        val_loader: DataLoader валидационной выборки.
-        epochs: Число эпох.
-        lr: Начальная скорость обучения.
-        device: Устройство (``"cuda"`` или ``"cpu"``).
-        seed: Seed для воспроизводимости.
+            running_loss += loss.item() * labels.size(0)
+            n_samples += labels.size(0)
 
-    Returns:
-        Словарь::
+        scheduler.step()
 
-            {
-                "train_loss": [float, ...],
-                "val_loss":   [float, ...],
-                "val_acc":    [float, ...],
-            }
-    """
-    pass
+        train_loss = running_loss / max(n_samples, 1)
+        val_loss, val_acc = evaluate(model, val_loader, criterion, device)
+
+        history["train_loss"].append(float(train_loss))
+        history["val_loss"].append(float(val_loss))
+        history["val_acc"].append(float(val_acc))
+
+        print(
+            f"Epoch {epoch}/{epochs}  "
+            f"train_loss={train_loss:.4f}  val_loss={val_loss:.4f}  val_acc={val_acc:.4f}"
+        )
+
+    return history
 
 
 # ---------------------------------------------------------------------------

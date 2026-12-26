@@ -1,0 +1,58 @@
+{
+  "train_loss": [
+    2.015931,
+    1.467829,
+    1.14679,
+    0.912952,
+    0.7217,
+    0.609836,
+    0.521339,
+    0.44189,
+    0.42094,
+    0.384564
+  ],
+  "val_loss": [
+    1.682988,
+    1.373866,
+    1.14264,
+    0.944559,
+    0.805291,
+    0.685985,
+    0.627454,
+    0.562163,
+    0.517194,
+    0.468276
+  ],
+  "val_acc": [
+    0.463206,
+    0.573647,
+    0.658998,
+    0.744032,
+    0.775574,
+    0.799598,
+    0.8338,
+    0.837665,
+    0.878235,
+    0.901012
+  ],
+  "test_acc": 0.8860121049092132,
+  "test_loss": 0.2529,
+  "num_trainable_params": 29199402,
+  "total_params": 29199402,
+  "training_time_sec": 421.3,
+  "config": {
+    "model": "pretrained",
+    "run_name": "finetune",
+    "pretrained_name": "cointegrated/rubert-tiny2",
+    "tokenizer": "cointegrated/rubert-tiny2",
+    "pooling": "mean",
+    "freeze_backbone": false,
+    "epochs": 10,
+    "batch_size": 64,
+    "lr": 5e-05,
+    "max_len": 64,
+    "seed": 42,
+    "fast": false,
+    "dataset": "mteb/amazon_massive_scenario/ru"
+  }
+}
